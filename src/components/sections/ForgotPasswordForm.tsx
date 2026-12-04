@@ -38,7 +38,7 @@ export function ForgotPasswordForm() {
         <span className="grid size-12 place-items-center rounded-2xl bg-primary-50 text-primary-600">
           <MailCheck className="size-6" />
         </span>
-        <h1 className="mt-6 text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">
+        <h1 className="mt-6 text-2xl font-medium text-primary-900 sm:text-3xl">
           Check your inbox
         </h1>
         <p className="mt-2 text-sm text-ink-500">
@@ -69,7 +69,7 @@ export function ForgotPasswordForm() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">
+      <h1 className="text-2xl font-medium text-primary-900 sm:text-3xl">
         Forgot your password?
       </h1>
       <p className="mt-2 text-sm text-ink-500">

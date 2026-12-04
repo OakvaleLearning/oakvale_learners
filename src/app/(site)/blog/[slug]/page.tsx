@@ -66,18 +66,18 @@ export default async function BlogPostPage({
               <ArrowLeft className="size-4" />
               All articles
             </Link>
-            <div className="mt-6 flex items-center gap-3 text-sm text-ink-200">
-              <span className="rounded-full bg-accent-500 px-3 py-1 text-xs font-semibold text-white">
+            <div className="mt-6 flex items-center gap-3 text-sm text-white/75">
+              <span className="rounded-full bg-accent-500 px-3 py-1 text-xs font-semibold text-primary-900">
                 {post.category}
               </span>
               {post.publishedAt && <span>{formatDay(post.publishedAt)}</span>}
               <span className="size-1 rounded-full bg-white/40" />
               <span>{readingTime(post.content)} min read</span>
             </div>
-            <h1 className="mt-5 text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-semibold leading-[1.08] sm:text-5xl">
               {post.title}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-ink-200">
+            <p className="mt-5 text-lg leading-relaxed text-white/75">
               {post.excerpt}
             </p>
           </Container>
@@ -108,9 +108,9 @@ export default async function BlogPostPage({
 
       {/* Related */}
       {related.length > 0 && (
-        <section className="border-t border-ink-100 bg-ink-50 py-16 sm:py-20">
+        <section className="border-t border-ink-100 bg-accent-100 py-16 sm:py-20">
           <Container>
-            <h2 className="text-2xl font-bold text-ink-900">More articles</h2>
+            <h2 className="text-2xl font-medium text-primary-900">More articles</h2>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r) => (
                 <Link
@@ -118,11 +118,11 @@ export default async function BlogPostPage({
                   href={`/blog/${r.slug}`}
                   className="group flex h-full flex-col rounded-3xl border border-ink-100 bg-white p-6 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-ink-900/5"
                 >
-                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-accent-50 px-3 py-1 text-xs font-semibold text-accent-600">
+                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-accent-50 px-3 py-1 text-xs font-semibold text-accent-700">
                     <Newspaper className="size-3.5" />
                     {r.category}
                   </span>
-                  <h3 className="mt-4 text-lg font-bold leading-snug text-ink-900">
+                  <h3 className="mt-4 text-lg font-medium leading-snug text-primary-900">
                     {r.title}
                   </h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-600">

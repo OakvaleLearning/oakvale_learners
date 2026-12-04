@@ -73,7 +73,7 @@ export default function EmployersPage() {
       >
         <Link
           href="https://jobs.oakvaleltd.com/"
-          className="inline-flex items-center gap-2 rounded-full bg-accent-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-accent-500/30 transition-all hover:-translate-y-0.5 hover:bg-accent-600"
+          className="inline-flex items-center gap-2 rounded-full bg-accent-500 px-7 py-3.5 text-sm font-semibold text-primary-900 shadow-lg shadow-accent-500/20 transition-all hover:-translate-y-0.5 hover:bg-accent-400"
         >
           Partner with Oakvale
           <ArrowRight className="size-4" />
@@ -95,7 +95,7 @@ export default function EmployersPage() {
                   <span className="grid size-12 place-items-center rounded-2xl bg-primary-50 text-primary-600 transition-colors group-hover:bg-primary-600 group-hover:text-white">
                     <b.Icon className="size-6" />
                   </span>
-                  <h3 className="mt-5 text-lg font-bold text-ink-900">
+                  <h3 className="mt-5 text-lg font-medium text-primary-900">
                     {b.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-600">
@@ -109,7 +109,7 @@ export default function EmployersPage() {
       </section>
 
       {/* Two paths: Hire / Train */}
-      <section className="bg-ink-50 py-20 sm:py-24">
+      <section className="bg-accent-100 py-20 sm:py-24">
         <Container>
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
             <Reveal>
@@ -117,7 +117,7 @@ export default function EmployersPage() {
                 <span className="grid size-13 place-items-center rounded-2xl bg-primary-600 text-white [width:3.25rem] [height:3.25rem]">
                   <Users className="size-6" />
                 </span>
-                <h3 className="mt-6 text-2xl font-bold text-ink-900">
+                <h3 className="mt-6 text-2xl font-medium text-primary-900">
                   Hire certified graduates
                 </h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
@@ -131,10 +131,10 @@ export default function EmployersPage() {
             </Reveal>
             <Reveal delay={0.1}>
               <div className="h-full rounded-4xl border border-ink-100 bg-white p-8 sm:p-10">
-                <span className="grid size-13 place-items-center rounded-2xl bg-accent-500 text-white [width:3.25rem] [height:3.25rem]">
+                <span className="grid size-13 place-items-center rounded-2xl bg-accent-500 text-primary-900 [width:3.25rem] [height:3.25rem]">
                   <Building2 className="size-6" />
                 </span>
-                <h3 className="mt-6 text-2xl font-bold text-ink-900">
+                <h3 className="mt-6 text-2xl font-medium text-primary-900">
                   Train your frontline staff
                 </h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-ink-600">

@@ -135,7 +135,7 @@ export default function AboutPage() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="space-y-5 rounded-4xl border border-ink-100 bg-ink-50 p-8 sm:p-10">
+              <div className="space-y-5 rounded-4xl border border-ink-100 bg-accent-100 p-8 sm:p-10">
                 <p className="text-[15px] leading-relaxed text-ink-700 sm:text-base">
                   Oakvale Learning exists to bridge the global healthcare talent
                   gap by empowering aspiring healthcare assistants and allied
@@ -153,7 +153,7 @@ export default function AboutPage() {
       </section>
 
       {/* How we build world-class learning */}
-      <section className="bg-ink-50 py-20 sm:py-24">
+      <section className="bg-accent-100 py-20 sm:py-24">
         <Container>
           <SectionHeading
             kicker="Our Approach"
@@ -166,7 +166,7 @@ export default function AboutPage() {
                   <span className="grid size-12 place-items-center rounded-2xl bg-primary-50 text-primary-600 transition-colors group-hover:bg-primary-600 group-hover:text-white">
                     <p.Icon className="size-6" />
                   </span>
-                  <h3 className="mt-6 text-xl font-bold text-ink-900">
+                  <h3 className="mt-6 text-xl font-medium text-primary-900">
                     {p.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-600">
@@ -196,7 +196,7 @@ export default function AboutPage() {
                     accent={i % 2 !== 0}
                   />
                   <div>
-                    <h3 className="text-lg font-bold text-ink-900">
+                    <h3 className="text-lg font-medium text-primary-900">
                       {member.name}
                     </h3>
                     <p className="mt-1 text-sm text-ink-500">{member.role}</p>
@@ -209,7 +209,7 @@ export default function AboutPage() {
       </section> */}
 
       {/* Values */}
-      <section className="bg-ink-50 py-20 sm:py-24">
+      <section className="bg-accent-100 py-20 sm:py-24">
         <Container>
           <SectionHeading kicker="What We Stand For" title="Our Values" />
           <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -219,7 +219,7 @@ export default function AboutPage() {
                   <span className="grid size-12 place-items-center rounded-2xl bg-primary-50 text-primary-600 transition-colors group-hover:bg-primary-600 group-hover:text-white">
                     <v.Icon className="size-6" />
                   </span>
-                  <h3 className="mt-5 text-lg font-bold text-ink-900">
+                  <h3 className="mt-5 text-lg font-medium text-primary-900">
                     {v.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-600">
@@ -238,7 +238,7 @@ export default function AboutPage() {
           <Reveal>
             <div className="rounded-4xl bg-primary-700 px-6 py-14 text-center sm:px-16 sm:py-20">
               <div className="mx-auto max-w-2xl">
-                <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                <h2 className="text-3xl font-medium text-white sm:text-4xl">
                   Come Work With Us
                 </h2>
                 <p className="mx-auto mt-4 max-w-xl text-lg text-white/85">

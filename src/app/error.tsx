@@ -10,9 +10,9 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-ink-50 px-6 text-center">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-accent-100 px-6 text-center">
       <div className="max-w-md">
-        <h1 className="text-2xl font-bold text-ink-900 sm:text-3xl">
+        <h1 className="text-2xl font-medium text-primary-900 sm:text-3xl">
           Something went wrong
         </h1>
         <p className="mt-3 text-ink-500">

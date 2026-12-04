@@ -28,7 +28,7 @@ export default async function AdminPaymentsPage() {
         </div>
         <div className="rounded-2xl border border-ink-100 bg-white px-5 py-3">
           <div className="text-xs text-ink-400">Collected</div>
-          <div className="text-lg font-black text-emerald-600">
+          <div className="text-lg font-semibold text-emerald-600">
             {formatNaira(successTotal)}
           </div>
         </div>

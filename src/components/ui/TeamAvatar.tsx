@@ -34,7 +34,7 @@ export function TeamAvatar({
     <span
       className={cn(
         "relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl text-lg font-bold text-white",
-        accent ? "bg-accent-500" : "bg-primary-600",
+        accent ? "bg-accent-500 text-primary-900" : "bg-primary-600",
         className
       )}
     >

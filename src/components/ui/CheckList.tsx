@@ -35,7 +35,7 @@ export function CheckList({
             <span
               className={cn(
                 "text-[15px] leading-relaxed",
-                dark ? "text-ink-200" : "text-ink-700"
+                dark ? "text-white/75" : "text-ink-700"
               )}
             >
               {item}

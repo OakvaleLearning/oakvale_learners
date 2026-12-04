@@ -38,7 +38,7 @@ export function ResetPasswordForm() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? "Something went wrong");
 
-      router.push(json.role === "ADMIN" ? "/admin" : "/dashboard");
+      router.push(json.role === "ADMIN" ? "/admin" : "/");
       router.refresh();
     } catch (err) {
       setStatus("idle");
@@ -49,7 +49,7 @@ export function ResetPasswordForm() {
   if (!token) {
     return (
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">
+        <h1 className="text-2xl font-medium text-primary-900 sm:text-3xl">
           This link isn&apos;t valid
         </h1>
         <p className="mt-2 text-sm text-ink-500">
@@ -68,7 +68,7 @@ export function ResetPasswordForm() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">
+      <h1 className="text-2xl font-medium text-primary-900 sm:text-3xl">
         Set a new password
       </h1>
       <p className="mt-2 text-sm text-ink-500">

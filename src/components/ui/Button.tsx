@@ -10,15 +10,15 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-primary-600 text-white shadow-lg shadow-primary-600/25 hover:bg-primary-700 hover:shadow-primary-600/40 hover:-translate-y-0.5",
+    "bg-primary-700 text-white hover:bg-primary-800 hover:-translate-y-0.5",
   accent:
-    "bg-accent-500 text-white shadow-lg shadow-accent-500/30 hover:bg-accent-600 hover:shadow-accent-500/45 hover:-translate-y-0.5",
+    "bg-accent-500 text-primary-900 font-semibold hover:bg-accent-400 hover:-translate-y-0.5",
   outline:
-    "border border-ink-300 text-ink-800 hover:border-primary-500 hover:text-primary-700 bg-white/60",
-  ghost: "text-ink-700 hover:bg-ink-100 hover:text-primary-700",
+    "border border-primary-700/25 text-primary-800 bg-transparent hover:border-primary-700 hover:bg-primary-700 hover:text-white",
+  ghost: "text-ink-700 hover:bg-accent-100 hover:text-primary-800",
   white:
-    "bg-white text-primary-700 shadow-lg shadow-black/10 hover:-translate-y-0.5 hover:shadow-black/20",
-  dark: "bg-ink-900 text-white hover:bg-ink-800 hover:-translate-y-0.5",
+    "bg-white text-primary-800 hover:-translate-y-0.5 hover:bg-accent-100",
+  dark: "bg-primary-900 text-white hover:bg-primary-800 hover:-translate-y-0.5",
 };
 
 const sizes: Record<Size, string> = {

@@ -16,16 +16,16 @@ export const metadata: Metadata = {
 const cardMeta = {
   "adult-care": {
     Icon: Heart,
-    iconBg: "bg-primary-600",
+    iconBg: "bg-primary-700 text-white",
     accentText: "text-primary-700",
-    btn: "bg-primary-600 hover:bg-primary-700 shadow-primary-600/30",
+    btn: "bg-primary-700 text-white hover:bg-primary-800 shadow-primary-700/20",
     border: "hover:border-primary-300",
   },
   "child-care": {
     Icon: Baby,
-    iconBg: "bg-accent-500",
-    accentText: "text-accent-600",
-    btn: "bg-accent-500 hover:bg-accent-600 shadow-accent-500/30",
+    iconBg: "bg-accent-500 text-primary-900",
+    accentText: "text-accent-700",
+    btn: "bg-accent-500 text-primary-900 hover:bg-accent-400 shadow-accent-500/20",
     border: "hover:border-accent-300",
   },
 } as const;
@@ -43,10 +43,10 @@ function ProgramCard({ program, delay }: { program: Program; delay: number }) {
         className={`group flex h-full flex-col overflow-hidden rounded-4xl border border-ink-100 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-ink-900/10 ${m.border}`}
       >
         <div className="flex items-start justify-between gap-4 p-8 pb-0">
-          <span className={`grid size-14 place-items-center rounded-2xl ${m.iconBg} text-white shadow-lg`}>
+          <span className={`grid size-14 place-items-center rounded-2xl ${m.iconBg} shadow-lg`}>
             <Icon className="size-7" />
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-50 px-3 py-1.5 text-xs font-semibold text-ink-600">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-100 px-3 py-1.5 text-xs font-semibold text-ink-600">
             <Clock className="size-3.5" />
             Self-paced
           </span>
@@ -55,7 +55,7 @@ function ProgramCard({ program, delay }: { program: Program; delay: number }) {
           <p className={`text-xs font-semibold uppercase tracking-[0.16em] ${m.accentText}`}>
             {program.kicker}
           </p>
-          <h3 className="mt-2 text-2xl font-bold tracking-tight text-ink-900">
+          <h3 className="mt-2 text-2xl font-medium text-primary-900">
             {program.name}
           </h3>
           <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
@@ -73,7 +73,7 @@ function ProgramCard({ program, delay }: { program: Program; delay: number }) {
 
           <Link
             href={`/programs/${program.slug}`}
-            className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-all group-hover:gap-3 ${m.btn}`}
+            className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold shadow-lg transition-all group-hover:gap-3 ${m.btn}`}
           >
             Explore {program.shortName}
             <ArrowRight className="size-4" />

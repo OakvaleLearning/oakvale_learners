@@ -17,7 +17,8 @@ function PathRow({ path, index }: { path: CareerPath; index: number }) {
         y={40}
         className={cn("lg:order-1", reversed && "lg:order-2")}
       >
-        <div className="relative aspect-[4/3] overflow-hidden rounded-4xl border border-ink-100 shadow-xl shadow-ink-900/5">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-4xl bg-accent-200 p-2">
+          <div className="relative size-full overflow-hidden rounded-[1.6rem]">
           <Image
             src={path.image}
             alt={path.title}
@@ -25,7 +26,7 @@ function PathRow({ path, index }: { path: CareerPath; index: number }) {
             sizes="(min-width: 1024px) 45vw, 100vw"
             className="object-cover"
           />
-         
+          </div>
         </div>
       </Reveal>
 
@@ -36,10 +37,10 @@ function PathRow({ path, index }: { path: CareerPath; index: number }) {
       >
         <div>
           <Kicker>{path.kicker}</Kicker>
-          <h3 className="mt-5 text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">
+          <h3 className="mt-5 text-3xl font-medium leading-tight text-primary-900 sm:text-4xl">
             {path.title}
           </h3>
-          <p className="mt-4 text-[15px] leading-relaxed text-ink-600 sm:text-base">
+          <p className="mt-4 text-[15px] leading-relaxed text-ink-500 sm:text-base">
             {path.body}
           </p>
           <ul className="mt-6 space-y-3">
@@ -48,7 +49,7 @@ function PathRow({ path, index }: { path: CareerPath; index: number }) {
                 <span
                   className={cn(
                     "mt-0.5 grid size-6 shrink-0 place-items-center rounded-full text-white",
-                    isPrimary ? "bg-primary-600" : "bg-accent-500"
+                    isPrimary ? "bg-primary-600" : "bg-accent-500 text-primary-900"
                   )}
                 >
                   <Check className="size-3.5" />
@@ -62,10 +63,10 @@ function PathRow({ path, index }: { path: CareerPath; index: number }) {
           <Link
             href={path.cta.href}
             className={cn(
-              "group mt-8 inline-flex items-center gap-2 text-sm font-semibold transition-colors",
+              "group mt-8 inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-medium transition-colors",
               isPrimary
-                ? "text-primary-700 hover:text-primary-800"
-                : "text-accent-600 hover:text-accent-700"
+                ? "border-primary-900/80 text-primary-900 hover:bg-primary-900 hover:text-white"
+                : "border-accent-500 bg-accent-500 text-primary-900 hover:bg-accent-400"
             )}
           >
             {path.cta.label}
@@ -83,7 +84,7 @@ export function CareerPaths() {
       <Container>
         <SectionHeading
           kicker="Where Oakvale Takes You"
-          title="One certification, many career paths"
+          title={<>One certification, <strong>many career paths.</strong></>}
           description="Whatever your starting point, Oakvale opens a door — at home, abroad, or into a whole new direction."
         />
         <div className="mt-16 space-y-20 sm:mt-20 sm:space-y-28">

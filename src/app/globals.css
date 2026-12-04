@@ -2,40 +2,38 @@
 
 /* ------------------------------------------------------------------ */
 /*  Oakvale Learning — Design Tokens                                   */
-/*  Taken from the main site (OakvaleLearning/oakvale_main):           */
-/*  forest green + gold on cream; Cormorant Garamond and DM Sans.      */
+/*  Deep forest + lime on soft lime-cream; EB Garamond and Jost.       */
 /* ------------------------------------------------------------------ */
 
 @theme {
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-eb-garamond), Georgia, serif;
 
-  /* Brand — Primary (forest green; 600 = forest-mid, 800 = forest) */
-  --color-primary-50: #eff7f2;
-  --color-primary-100: #d6ede0;
-  --color-primary-200: #a8d5b5;
-  --color-primary-300: #79be93;
-  --color-primary-400: #4ea97a;
-  --color-primary-500: #2b8a5e;
-  --color-primary-600: #145c3f;
-  --color-primary-700: #0f4b33;
-  --color-primary-800: #0a3d2b;
-  --color-primary-900: #072d20;
-  --color-primary-950: #031a12;
+  /* Brand — Primary (deep forest; 900 = #162620, 700 = #244034) */
+  --color-primary-50: #eef4ea;
+  --color-primary-100: #dbe7d6;
+  --color-primary-200: #b6ccb8;
+  --color-primary-300: #8aa992;
+  --color-primary-400: #5f8570;
+  --color-primary-500: #3f6553;
+  --color-primary-600: #2e5142;
+  --color-primary-700: #244034;
+  --color-primary-800: #1c3329;
+  --color-primary-900: #162620;
+  --color-primary-950: #0e1914;
 
-  /* Brand — Accent (gold; 500 = gold, 400 = gold-light). Calls to action and highlights. */
-  --color-accent-50: #fdf6e7;
-  --color-accent-100: #faebc7;
-  --color-accent-200: #f4d68f;
-  --color-accent-300: #eec15c;
-  --color-accent-400: #e8a832;
-  --color-accent-500: #c8881a;
-  --color-accent-600: #a66f10;
-  --color-accent-700: #86570c;
-  --color-accent-800: #664209;
-  --color-accent-900: #452c06;
+  /* Brand — Accent (lime; 500 = #D2F34C). Always pair with dark text (primary-900). */
+  --color-accent-50: #f8fde6;
+  --color-accent-100: #f2f9d8;
+  --color-accent-200: #e9f7b0;
+  --color-accent-300: #e0f689;
+  --color-accent-400: #d9f56a;
+  --color-accent-500: #d2f34c;
+  --color-accent-600: #b9db2f;
+  --color-accent-700: #6f8619;
+  --color-accent-800: #536514;
+  --color-accent-900: #38440e;
 
-  /* Danger — errors and failures (the main site's #9a1d1d red at 700) */
   --color-danger-50: #fdeeee;
   --color-danger-100: #fad6d6;
   --color-danger-200: #f3aeae;
@@ -53,20 +51,21 @@
   --color-ink-200: #e8e4de;
   --color-ink-300: #d4cfca;
   --color-ink-400: #9a958f;
-  --color-ink-500: #6f6b66;
+  --color-ink-500: #6c6c6c;
   --color-ink-600: #5a5a5a;
   --color-ink-700: #444444;
   --color-ink-800: #2e2e2e;
   --color-ink-900: #1c1c1c;
   --color-ink-950: #111111;
 
-  --color-cream: #f7f3ec;
-  --color-cream-warm: #ede7db;
+  --color-cream: #f2f9d8;
+  --color-cream-warm: #e7f1c4;
 
   --color-background: #ffffff;
   --color-foreground: #1c1c1c;
 
   --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -98,6 +97,7 @@
 @layer base {
   h1, h2, h3, h4 {
     font-family: var(--font-heading);
+    letter-spacing: -0.01em;
   }
 
   html {
@@ -114,16 +114,16 @@
 
   ::selection {
     background-color: var(--color-accent-500);
-    color: white;
+    color: var(--color-primary-900);
   }
 
   /* Custom scrollbar */
   ::-webkit-scrollbar { width: 11px; height: 11px; }
-  ::-webkit-scrollbar-track { background: var(--color-ink-100); }
+  ::-webkit-scrollbar-track { background: var(--color-cream); }
   ::-webkit-scrollbar-thumb {
-    background: var(--color-primary-300);
+    background: var(--color-primary-700);
     border-radius: 999px;
-    border: 3px solid var(--color-ink-100);
+    border: 3px solid var(--color-cream);
   }
   ::-webkit-scrollbar-thumb:hover { background: var(--color-primary-500); }
 }
@@ -135,12 +135,17 @@
   color: var(--color-accent-500);
 }
 
+/* Emphasis inside serif headings: "Get Appropriate <b>With Solid</b> Expertise" */
+@utility heading-em {
+  & strong, & b { font-weight: 700; }
+}
+
 @utility bg-brand-gradient {
-  background-color: var(--color-primary-600);
+  background-color: var(--color-primary-700);
 }
 
 @utility bg-mesh {
-  background-color: var(--color-primary-950);
+  background-color: var(--color-primary-700);
 }
 
 @utility glass {

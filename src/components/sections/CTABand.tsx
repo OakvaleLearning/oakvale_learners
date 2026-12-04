@@ -27,7 +27,7 @@ export function CTABand({
             {/* <div className="pointer-events-none absolute -left-20 -top-20 size-72 rounded-full bg-accent-500/30 blur-3xl" /> */}
             {/* <div className="pointer-events-none absolute -bottom-24 -right-16 size-72 rounded-full bg-primary-400/30 blur-3xl" /> */}
             <div className="relative mx-auto max-w-2xl">
-              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <h2 className="text-3xl font-medium text-white sm:text-4xl">
                 {title}
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-lg text-white/85">

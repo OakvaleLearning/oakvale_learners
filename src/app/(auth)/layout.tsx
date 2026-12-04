@@ -10,7 +10,7 @@ export default async function AuthLayout({
   children: React.ReactNode;
 }) {
   const session = await getSession();
-  if (session) redirect(session.role === "ADMIN" ? "/admin" : "/dashboard");
+  if (session) redirect(session.role === "ADMIN" ? "/admin" : "/");
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
@@ -21,10 +21,10 @@ export default async function AuthLayout({
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
           <Logo dark />
           <div>
-            <h2 className="max-w-md text-3xl font-bold leading-tight xl:text-4xl">
+            <h2 className="max-w-md text-3xl font-medium leading-tight xl:text-4xl">
               Step into a verified healthcare career.
             </h2>
-            <p className="mt-4 max-w-sm text-ink-200">
+            <p className="mt-4 max-w-sm text-white/75">
               Join the next generation of certified caregivers shaping the
               future of adult and early childhood care.
             </p>

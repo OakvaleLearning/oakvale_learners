@@ -10,11 +10,11 @@ export default function NotFound() {
         <div className="mb-8 flex justify-center">
           <Logo dark />
         </div>
-        <p className="text-[7rem] font-black leading-none tracking-tight text-white/90 sm:text-[9rem]">
+        <p className="text-[7rem] font-semibold leading-none tracking-tight text-white/90 sm:text-[9rem]">
           404
         </p>
-        <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Page not found</h1>
-        <p className="mx-auto mt-3 max-w-sm text-ink-200">
+        <h1 className="mt-2 text-2xl font-medium sm:text-3xl">Page not found</h1>
+        <p className="mx-auto mt-3 max-w-sm text-white/75">
           The page you&apos;re looking for doesn&apos;t exist or has moved.
           Let&apos;s get you back on track.
         </p>

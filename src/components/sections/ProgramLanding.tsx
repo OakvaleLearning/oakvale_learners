@@ -47,7 +47,7 @@ export function ProgramLanding({ program }: { program: Program }) {
               sizes="100vw"
               className="absolute inset-0 -z-10 object-cover"
             />
-            <div className="absolute inset-0 -z-10 bg-ink-950/70" />
+            <div className="absolute inset-0 -z-10 bg-primary-900/75" />
           </>
         )}
        
@@ -64,10 +64,10 @@ export function ProgramLanding({ program }: { program: Program }) {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, ease: easeOutExpo, delay: 0.06 }}
-              className="mt-6 text-4xl font-black leading-[1.06] tracking-tight sm:text-5xl md:text-6xl"
+              className="mt-6 text-4xl font-medium leading-[1.06] sm:text-5xl md:text-6xl"
             >
               {program.heroHeadline}{" "}
-              <span className={isAdult ? "text-primary-300" : "text-accent-400"}>
+              <span className={"text-accent-500"}>
                 {program.heroHeadlineAccent}
               </span>
             </motion.h1>
@@ -75,7 +75,7 @@ export function ProgramLanding({ program }: { program: Program }) {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: easeOutExpo, delay: 0.16 }}
-              className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-200"
+              className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75"
             >
               {program.heroBody}
             </motion.p>
@@ -87,7 +87,7 @@ export function ProgramLanding({ program }: { program: Program }) {
             >
               <Link
                 href="#pricing"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-500 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-accent-500/30 transition-all hover:-translate-y-0.5 hover:bg-accent-600"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-500 px-8 py-4 text-base font-semibold text-primary-900 shadow-lg shadow-accent-500/20 transition-all hover:-translate-y-0.5 hover:bg-accent-400"
               >
                 View Your Options
                 <ArrowRight className="size-5" />
@@ -144,7 +144,7 @@ export function ProgramLanding({ program }: { program: Program }) {
       </section>
 
       {/* CURRICULUM LADDER */}
-      <section id="curriculum" className="bg-ink-50 py-20 sm:py-24">
+      <section id="curriculum" className="bg-accent-100 py-20 sm:py-24">
         <Container>
           <SectionHeading
             kicker="The Curriculum"
@@ -157,13 +157,13 @@ export function ProgramLanding({ program }: { program: Program }) {
                 <div className="h-full rounded-4xl border border-ink-100 bg-white p-8">
                   <span
                     className={cn(
-                      "grid size-12 place-items-center rounded-2xl text-lg font-black text-white",
-                      isAdult ? "bg-primary-600" : "bg-accent-500"
+                      "grid size-12 place-items-center rounded-2xl text-lg font-semibold text-white",
+                      isAdult ? "bg-primary-600" : "bg-accent-500 text-primary-900"
                     )}
                   >
                     {i + 1}
                   </span>
-                  <h3 className="mt-5 text-xl font-bold text-ink-900">
+                  <h3 className="mt-5 text-xl font-medium text-primary-900">
                     {phase.title}
                   </h3>
                   <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
@@ -181,12 +181,12 @@ export function ProgramLanding({ program }: { program: Program }) {
         <Container>
           <div className="relative overflow-hidden rounded-4xl border border-ink-100 bg-white p-8 shadow-sm sm:p-12">
             <div className="grid gap-8 lg:grid-cols-[auto_1fr] lg:items-center">
-              <span className="grid size-16 place-items-center rounded-3xl bg-accent-50 text-accent-600">
+              <span className="grid size-16 place-items-center rounded-3xl bg-accent-50 text-accent-700">
                 <MessagesSquare className="size-8" />
               </span>
               <Reveal>
                 <Kicker>You Are Not Alone</Kicker>
-                <h2 className="mt-4 text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
+                <h2 className="mt-4 text-3xl font-medium text-primary-900 sm:text-4xl">
                   Self-paced does not mean learning alone.
                 </h2>
                 <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-ink-600">
@@ -204,7 +204,7 @@ export function ProgramLanding({ program }: { program: Program }) {
       </section>
 
       {/* ENTRY POINTS */}
-      <section id="pricing" className="bg-ink-50 py-20 sm:py-24">
+      <section id="pricing" className="bg-accent-100 py-20 sm:py-24">
         <Container>
           <SectionHeading
             kicker="Pricing"

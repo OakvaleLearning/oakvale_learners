@@ -41,7 +41,7 @@ export default async function BlogPage() {
               <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-primary-50 text-primary-600">
                 <Newspaper className="size-7" />
               </span>
-              <h2 className="mt-5 text-lg font-bold text-ink-900">
+              <h2 className="mt-5 text-lg font-medium text-primary-900">
                 No articles yet
               </h2>
               <p className="mt-2 text-sm text-ink-500">
@@ -87,7 +87,7 @@ export default async function BlogPage() {
                           <span className="size-1 rounded-full bg-ink-300" />
                           <span>{readingTime(p.content)} min read</span>
                         </div>
-                        <h3 className="mt-3 text-lg font-bold leading-snug text-ink-900">
+                        <h3 className="mt-3 text-lg font-medium leading-snug text-primary-900">
                           {p.title}
                         </h3>
                         <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-600">

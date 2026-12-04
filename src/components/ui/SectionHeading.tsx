@@ -13,19 +13,22 @@ export function Kicker({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em]",
+        "inline-flex items-center gap-2 rounded-md border px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em]",
         dark
-          ? "bg-white/10 text-accent-200 ring-1 ring-white/15"
-          : "bg-primary-50 text-primary-700 ring-1 ring-primary-100",
+          ? "border-white/25 text-accent-300"
+          : "border-primary-900/60 text-primary-900",
         className
       )}
     >
-      <span className={cn("size-1.5 rounded-full", dark ? "bg-accent-400" : "bg-accent-500")} />
       {children}
     </span>
   );
 }
 
+/**
+ * Serif heading in the "regular words, **bold emphasis**" style.
+ * Wrap the emphasised words in <strong> inside `title`.
+ */
 export function SectionHeading({
   kicker,
   title,
@@ -52,8 +55,8 @@ export function SectionHeading({
       {kicker && <Kicker dark={dark}>{kicker}</Kicker>}
       <h2
         className={cn(
-          "text-3xl font-bold tracking-tight sm:text-4xl md:text-[2.75rem] md:leading-[1.1]",
-          dark ? "text-white" : "text-ink-900"
+          "heading-em max-w-3xl text-3xl font-normal leading-[1.15] sm:text-4xl md:text-[2.85rem]",
+          dark ? "text-white" : "text-primary-900"
         )}
       >
         {title}
@@ -61,8 +64,8 @@ export function SectionHeading({
       {description && (
         <p
           className={cn(
-            "max-w-2xl text-base leading-relaxed sm:text-lg",
-            dark ? "text-ink-200" : "text-ink-600"
+            "max-w-2xl text-base leading-relaxed sm:text-[17px]",
+            dark ? "text-primary-100/80" : "text-ink-500"
           )}
         >
           {description}

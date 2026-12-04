@@ -6,7 +6,7 @@ import { GLOBAL_DEMAND } from "@/content/site";
 
 export function GlobalDemand() {
   return (
-    <section className="relative bg-ink-50 py-20 sm:py-28">
+    <section className="relative bg-white py-20 sm:py-28">
       <Container>
         <SectionHeading
           kicker={GLOBAL_DEMAND.kicker}
@@ -16,16 +16,16 @@ export function GlobalDemand() {
         <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 sm:mt-16 lg:grid-cols-4">
           {GLOBAL_DEMAND.stats.map((stat) => (
             <StaggerItem key={stat.region} className="h-full">
-              <div className="flex h-full flex-col rounded-3xl border border-ink-100 bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:border-primary-200 hover:shadow-xl hover:shadow-ink-900/5">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-600">
+              <div className="group flex h-full flex-col rounded-3xl bg-accent-100 p-7 transition-all duration-500 hover:-translate-y-1 hover:bg-accent-500">
+                <span className="w-fit rounded-full bg-white px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-primary-800">
                   {stat.region}
                 </span>
                 <CountUp
                   value={stat.value}
                   suffix={stat.suffix}
-                  className="mt-4 text-3xl font-bold tracking-tight text-primary-700 tabular-nums sm:text-4xl"
+                  className="mt-5 font-heading text-4xl font-medium text-primary-900 tabular-nums sm:text-5xl"
                 />
-                <p className="mt-4 text-sm leading-relaxed text-ink-600">
+                <p className="mt-3 text-sm leading-relaxed text-ink-500 transition-colors group-hover:text-primary-900">
                   {stat.body}
                 </p>
               </div>

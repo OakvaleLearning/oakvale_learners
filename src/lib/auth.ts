@@ -102,7 +102,7 @@ export async function requireSession(nextPath?: string): Promise<SessionPayload>
 export async function requireAdmin(): Promise<SessionPayload> {
   const session = await getSession();
   if (!session) redirect("/login?next=/admin");
-  if (session.role !== "ADMIN") redirect("/dashboard");
+  if (session.role !== "ADMIN") redirect("/");
   return session;
 }
 

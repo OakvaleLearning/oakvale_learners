@@ -7,7 +7,7 @@ import { GlobalDemand } from "@/components/sections/GlobalDemand";
 import { Marquee } from "@/components/ui/Marquee";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
+import { Stagger, StaggerItem } from "@/components/ui/motion";
 import { Smartphone, Route, CalendarClock } from "lucide-react";
 
 const alignment = [
@@ -42,49 +42,43 @@ export default function HomePage() {
     <>
       <Hero />
 
-      {/* Alignment marquee */}
-      <section className="border-y border-ink-100 bg-ink-50 py-6">
-        <p className="mb-4 text-center text-xs font-semibold uppercase tracking-[0.2em] text-ink-400">
-          Globally aligned standards
-        </p>
-        <Marquee items={alignment} />
-      </section>
-
-      {/* The Reality Check */}
-      <section className="relative py-20 sm:py-24">
+      {/* How it works — dark band with soft-lime cards */}
+      <section className="bg-primary-700 py-20 sm:py-24">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-            <Reveal>
-              <SectionHeading
-                align="left"
-                kicker="Built For Busy People"
-                title="Training built around your actual life."
-                description="You're busy. We know. At Oakvale, we believe your education should fit into your schedule, not the other way around."
-              />
-            </Reveal>
-
-            <Stagger className="grid gap-5">
-              {realityPoints.map((o) => (
-                <StaggerItem key={o.title}>
-                  <div className="group flex h-full gap-5 rounded-3xl border border-ink-100 bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:border-primary-200 hover:shadow-xl hover:shadow-ink-900/5">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary-50 text-primary-600 transition-colors group-hover:bg-primary-600 group-hover:text-white">
-                      <o.Icon className="size-6" />
+          <SectionHeading
+            dark
+            title={
+              <>
+                Training built around <strong>your actual</strong> life.
+              </>
+            }
+            description="You're busy. We know. Your education should fit into your schedule, not the other way around."
+          />
+          <Stagger className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3">
+            {realityPoints.map((o, i) => (
+              <StaggerItem key={o.title} className="h-full">
+                <div className="group flex h-full flex-col items-center rounded-3xl bg-accent-100 px-7 py-9 text-center transition-transform duration-500 hover:-translate-y-1.5">
+                  <span className="relative grid size-16 place-items-center rounded-2xl bg-primary-700 text-accent-500 transition-colors group-hover:bg-accent-500 group-hover:text-primary-900">
+                    <o.Icon className="size-7" />
+                    <span className="absolute -right-2 -top-2 grid size-6 place-items-center rounded-full bg-accent-500 text-[11px] font-semibold text-primary-900 ring-2 ring-accent-100">
+                      {i + 1}
                     </span>
-                    <div>
-                      <h3 className="text-lg font-bold text-ink-900">
-                        {o.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-ink-600">
-                        {o.body}
-                      </p>
-                    </div>
-                  </div>
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </div>
+                  </span>
+                  <h3 className="mt-6 text-xl font-medium text-primary-900">
+                    {o.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-500">
+                    {o.body}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
         </Container>
       </section>
+
+      {/* Lime ticker band */}
+      <Marquee band items={alignment} />
 
       <TrackBlocks />
 

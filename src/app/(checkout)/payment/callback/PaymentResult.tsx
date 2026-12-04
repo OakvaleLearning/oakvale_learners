@@ -44,7 +44,7 @@ export function PaymentResult() {
     return (
       <Card>
         <Loader2 className="size-14 animate-spin text-primary-600" />
-        <h1 className="mt-6 text-2xl font-bold text-ink-900">
+        <h1 className="mt-6 text-2xl font-medium text-primary-900">
           Verifying your payment…
         </h1>
         <p className="mt-2 text-ink-500">
@@ -65,7 +65,7 @@ export function PaymentResult() {
         >
           <CheckCircle2 className="size-16 text-emerald-500" />
         </motion.div>
-        <h1 className="mt-6 text-2xl font-bold text-ink-900">
+        <h1 className="mt-6 text-2xl font-medium text-primary-900">
           Payment successful!
         </h1>
         <p className="mt-2 max-w-sm text-ink-500">
@@ -74,10 +74,10 @@ export function PaymentResult() {
             : "Your enrolment is confirmed and your seat is secured. Welcome to Oakvale Learning!"}
         </p>
         <Link
-          href="/dashboard"
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary-600/30 transition-all hover:-translate-y-0.5 hover:bg-primary-700"
+          href="/"
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary-700 px-7 py-3.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-primary-800"
         >
-          Go to your dashboard
+          Back to home
           <ArrowRight className="size-4" />
         </Link>
       </Card>
@@ -86,8 +86,8 @@ export function PaymentResult() {
 
   return (
     <Card>
-      <XCircle className="size-16 text-accent-500" />
-      <h1 className="mt-6 text-2xl font-bold text-ink-900">
+      <XCircle className="size-16 text-accent-700" />
+      <h1 className="mt-6 text-2xl font-medium text-primary-900">
         {state === "error" ? "Something went wrong" : "Payment not completed"}
       </h1>
       <p className="mt-2 max-w-sm text-ink-500">

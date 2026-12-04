@@ -66,7 +66,7 @@ export default async function AdminBlogPage() {
                     <div className="text-xs text-ink-400">/blog/{p.slug}</div>
                   </td>
                   <td className="px-5 py-3">
-                    <span className="rounded-full bg-accent-50 px-2.5 py-1 text-xs font-semibold text-accent-600">
+                    <span className="rounded-full bg-accent-50 px-2.5 py-1 text-xs font-semibold text-accent-700">
                       {p.category}
                     </span>
                   </td>

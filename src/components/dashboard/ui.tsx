@@ -15,7 +15,7 @@ export function StatCard({
 }) {
   const accents = {
     primary: "bg-primary-50 text-primary-600",
-    accent: "bg-accent-50 text-accent-600",
+    accent: "bg-accent-50 text-accent-700",
     emerald: "bg-emerald-50 text-emerald-600",
     amber: "bg-amber-50 text-amber-600",
   } as const;
@@ -27,7 +27,7 @@ export function StatCard({
           <Icon className="size-5" />
         </span>
       </div>
-      <div className="mt-3 text-3xl font-black tracking-tight text-ink-900">
+      <div className="mt-3 text-3xl font-semibold tracking-tight text-ink-900">
         {value}
       </div>
       {hint && <div className="mt-1 text-xs text-ink-400">{hint}</div>}

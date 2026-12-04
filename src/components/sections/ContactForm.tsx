@@ -41,9 +41,9 @@ export function ContactForm() {
   if (status === "done") {
     return (
       <div className="flex flex-col items-center gap-4 rounded-3xl border border-primary-100 bg-primary-50 px-6 py-14 text-center">
-        <CheckCircle2 className="size-12 text-accent-500" />
+        <CheckCircle2 className="size-12 text-accent-700" />
         <div>
-          <h3 className="text-xl font-bold text-ink-900">Message sent!</h3>
+          <h3 className="text-xl font-medium text-primary-900">Message sent!</h3>
           <p className="mt-1 text-sm text-ink-600">
             Thanks for reaching out. We&apos;ll get back to you shortly.
           </p>

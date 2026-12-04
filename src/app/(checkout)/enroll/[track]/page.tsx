@@ -41,10 +41,10 @@ export default async function EnrollPage({
   return (
     <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-16">
       <div className="mb-8">
-        <p className="text-sm font-semibold uppercase tracking-wide text-accent-500">
+        <p className="text-sm font-semibold uppercase tracking-wide text-accent-700">
           {program.kicker}
         </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
+        <h1 className="mt-2 text-3xl font-medium text-primary-900 sm:text-4xl">
           Complete your enrolment
         </h1>
         <p className="mt-2 text-ink-500">
@@ -55,14 +55,14 @@ export default async function EnrollPage({
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
         {/* Order summary */}
         <div className="rounded-4xl border border-ink-100 bg-white p-8">
-          <h2 className="text-lg font-bold text-ink-900">Order summary</h2>
+          <h2 className="text-lg font-medium text-primary-900">Order summary</h2>
 
-          <div className="mt-6 flex items-start gap-4 rounded-3xl bg-ink-50 p-5">
+          <div className="mt-6 flex items-start gap-4 rounded-3xl bg-accent-100 p-5">
             <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary-600 text-white">
               <GraduationCap className="size-6" />
             </span>
             <div>
-              <h3 className="font-bold text-ink-900">{program.name}</h3>
+              <h3 className="font-medium text-primary-900">{program.name}</h3>
               <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-500">
                 <span className="inline-flex items-center gap-1.5">
                   <Clock className="size-3.5" />
@@ -95,7 +95,7 @@ export default async function EnrollPage({
             <div className="border-t border-ink-100 pt-3">
               <div className="flex items-end justify-between">
                 <dt className="font-semibold text-ink-900">Pay now</dt>
-                <dd className="text-2xl font-black text-primary-700">
+                <dd className="text-2xl font-semibold text-primary-700">
                   {formatNairaPlain(card.price)}
                 </dd>
               </div>
@@ -115,7 +115,7 @@ export default async function EnrollPage({
         {/* Confirm / benefits */}
         <div className="space-y-6">
           <div className="rounded-4xl border border-ink-100 bg-white p-8">
-            <h2 className="text-lg font-bold text-ink-900">You&apos;re enrolling as</h2>
+            <h2 className="text-lg font-medium text-primary-900">You&apos;re enrolling as</h2>
             <p className="mt-1 text-sm text-ink-500">{session.name}</p>
             <p className="text-sm text-ink-500">{session.email}</p>
 

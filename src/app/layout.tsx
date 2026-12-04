@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { EB_Garamond, Jost } from "next/font/google";
 import "./globals.css";
 
-// The main site's fonts: Cormorant Garamond for headings, DM Sans for everything else.
-const cormorant = Cormorant_Garamond({
+// EB Garamond for headings, Jost for everything else.
+const garamond = EB_Garamond({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-eb-garamond",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const jost = Jost({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-jost",
   display: "swap",
 });
 
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${cormorant.variable} h-full antialiased`}>
+    <html lang="en" className={`${jost.variable} ${garamond.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

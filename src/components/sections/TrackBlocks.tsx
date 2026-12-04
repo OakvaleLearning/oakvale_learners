@@ -1,66 +1,81 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, Heart, Baby } from "lucide-react";
+import { ArrowRight, Heart, Baby } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/motion";
 import { ADULT_CARE, CHILD_CARE, type Program } from "@/content/site";
+import { formatNairaPlain } from "@/lib/utils";
 
 const meta = {
-  "adult-care": {
-    Icon: Heart,
-    ring: "hover:border-primary-300",
-    glow: "bg-primary-500/15",
-    iconBg: "bg-primary-600",
-    btn: "bg-primary-600 hover:bg-primary-700 shadow-primary-600/30",
-    tag: "text-primary-700 bg-primary-50 ring-primary-100",
-  },
-  "child-care": {
-    Icon: Baby,
-    ring: "hover:border-accent-300",
-    glow: "bg-accent-500/15",
-    iconBg: "bg-accent-500",
-    btn: "bg-accent-500 hover:bg-accent-600 shadow-accent-500/30",
-    tag: "text-accent-700 bg-accent-50 ring-accent-100",
-  },
+  "adult-care": { Icon: Heart, iconBg: "bg-primary-700 text-accent-500" },
+  "child-care": { Icon: Baby, iconBg: "bg-accent-500 text-primary-900" },
 } as const;
 
+const tags = ["Self-paced", "Certified", "Online"];
+
 function TrackCard({ program, delay }: { program: Program; delay: number }) {
-  const m = meta[program.slug];
-  const Icon = m.Icon;
+  const { Icon, iconBg } = meta[program.slug];
+  const from = Math.min(...program.tiers.map((t) => t.price));
+
   return (
     <Reveal delay={delay} className="h-full">
-      <div
-        className={`group relative flex h-full flex-col overflow-hidden rounded-4xl border border-ink-100 bg-white p-8 shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-ink-900/10 ${m.ring} sm:p-10`}
-      >
-        
-        <div className="relative flex items-center justify-between">
-          <span
-            className={`grid size-14 place-items-center rounded-2xl ${m.iconBg} text-white shadow-lg`}
-          >
-            <Icon className="size-7" />
-          </span>
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ${m.tag}`}
-          >
-            <Clock className="size-3.5" />
-            Self-paced
-          </span>
+      {/* Soft-lime frame holding a white card, with a footer row underneath */}
+      <div className="group flex h-full flex-col rounded-4xl bg-accent-200/70 p-2 transition-transform duration-500 hover:-translate-y-1.5">
+        <div className="flex flex-1 flex-col overflow-hidden rounded-[1.6rem] bg-white">
+          {program.heroImage && (
+          <div className="relative aspect-[16/8] overflow-hidden">
+            <Image
+              src={program.heroImage.src}
+              alt={program.heroImage.alt}
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+          </div>
+          )}
+          <div className="flex flex-1 flex-col p-6 sm:p-8">
+            <div className="flex items-start gap-4">
+              <span className={`grid size-12 shrink-0 place-items-center rounded-full ${iconBg}`}>
+                <Icon className="size-5" />
+              </span>
+              <div>
+                <h3 className="text-2xl font-medium leading-tight text-primary-900">
+                  {program.homeHeadline}
+                </h3>
+                <p className="mt-1 text-xs text-ink-500">
+                  {program.kicker} · {program.tiers.length} entry stages
+                </p>
+              </div>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {tags.map((t) => (
+                <span
+                  key={t}
+                  className="rounded-full bg-accent-100 px-3 py-1 text-xs text-primary-800"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+            <p className="mt-5 flex-1 text-[15px] leading-relaxed text-ink-500">
+              {program.homeBody}
+            </p>
+          </div>
         </div>
 
-        <h3 className="relative mt-7 text-2xl font-bold tracking-tight text-ink-900">
-          {program.homeHeadline}
-        </h3>
-        <p className="relative mt-4 flex-1 text-[15px] leading-relaxed text-ink-600">
-          {program.homeBody}
-        </p>
-
-        <Link
-          href={`/programs/${program.slug}`}
-          className={`relative mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-all group-hover:gap-3 ${m.btn}`}
-        >
-          {program.homeCta}
-          <ArrowRight className="size-4 transition-transform" />
-        </Link>
+        <div className="flex items-center justify-between gap-4 px-5 pb-3 pt-4">
+          <p className="text-sm text-primary-900">
+            <span className="text-ink-500">From </span>
+            <span className="font-semibold">{formatNairaPlain(from)}</span>
+          </p>
+          <Link
+            href={`/programs/${program.slug}`}
+            className="inline-flex items-center gap-2 rounded-full border border-primary-900/80 px-4 py-2 text-xs font-medium text-primary-900 transition-colors hover:bg-primary-900 hover:text-white"
+          >
+            {program.homeCta}
+            <ArrowRight className="size-3.5" />
+          </Link>
+        </div>
       </div>
     </Reveal>
   );
@@ -68,14 +83,26 @@ function TrackCard({ program, delay }: { program: Program; delay: number }) {
 
 export function TrackBlocks() {
   return (
-    <section id="tracks" className="relative py-20 sm:py-28">
+    <section id="tracks" className="relative bg-accent-100 py-20 sm:py-28">
       <Container>
-        <SectionHeading
-          kicker="Choose Your Pathway"
-          title="Pick your discipline."
-          description="We offer two specialised tracks. Pick the one that fits your goals, select the entry stage that fits your budget, and start immediately."
-        />
-        <div className="mt-14 grid gap-6 lg:grid-cols-2 lg:gap-8">
+        <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <h2 className="heading-em max-w-xl text-3xl font-normal leading-[1.15] text-primary-900 sm:text-4xl md:text-[2.85rem]">
+            Pick your discipline. <strong>Start in minutes.</strong>
+          </h2>
+          <div className="max-w-xs">
+            <p className="text-sm leading-relaxed text-ink-500">
+              Two specialised tracks. Pick the one that fits your goals, choose
+              the entry stage that fits your budget, and begin.
+            </p>
+            <Link
+              href="/programs"
+              className="mt-3 inline-block text-sm font-medium text-primary-900 underline underline-offset-4 hover:text-primary-600"
+            >
+              Explore all programs
+            </Link>
+          </div>
+        </Reveal>
+        <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
           <TrackCard program={ADULT_CARE} delay={0} />
           <TrackCard program={CHILD_CARE} delay={0.12} />
         </div>

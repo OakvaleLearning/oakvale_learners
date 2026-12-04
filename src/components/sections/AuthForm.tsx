@@ -55,7 +55,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       if (!res.ok) throw new Error(json.error ?? "Something went wrong");
 
       const destination =
-        next || (json.role === "ADMIN" ? "/admin" : "/dashboard");
+        next || (json.role === "ADMIN" ? "/admin" : "/");
       router.push(destination);
       router.refresh();
     } catch (err) {
@@ -66,7 +66,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">
+      <h1 className="text-2xl font-medium text-primary-900 sm:text-3xl">
         {isSignup ? "Create your account" : "Welcome back"}
       </h1>
       <p className="mt-2 text-sm text-ink-500">
@@ -171,19 +171,18 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-ink-500">
-        {isSignup ? "Already have an account? " : "Don't have an account? "}
-        <Link
-          href={
-            isSignup
-              ? `/login${next ? `?next=${encodeURIComponent(next)}` : ""}`
-              : `/signup${next ? `?next=${encodeURIComponent(next)}` : ""}`
-          }
-          className="font-semibold text-primary-600 hover:text-primary-700"
-        >
-          {isSignup ? "Log in" : "Create one"}
-        </Link>
-      </p>
+      {/* Account creation is hidden; only the signup page links back to login. */}
+      {isSignup && (
+        <p className="mt-6 text-center text-sm text-ink-500">
+          Already have an account?{" "}
+          <Link
+            href={`/login${next ? `?next=${encodeURIComponent(next)}` : ""}`}
+            className="font-semibold text-primary-700 hover:text-primary-800"
+          >
+            Log in
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

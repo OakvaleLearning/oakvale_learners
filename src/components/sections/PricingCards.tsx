@@ -37,7 +37,7 @@ export function PricingCards({ program }: { program: Program }) {
               <h3 className={cn("relative text-lg font-semibold", featured ? "text-white/90" : "text-ink-500")}>
                 {tier.name}
               </h3>
-              <div className="relative mt-3 text-4xl font-black tracking-tight">
+              <div className="relative mt-3 text-4xl font-semibold tracking-tight">
                 {formatNairaPlain(tier.price)}
               </div>
               {tier.note && (

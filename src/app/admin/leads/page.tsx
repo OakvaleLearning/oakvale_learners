@@ -80,7 +80,7 @@ export default async function AdminLeadsPage() {
       {/* Contact messages */}
       <section>
         <div className="mb-4 flex items-center gap-2">
-          <Mail className="size-5 text-accent-500" />
+          <Mail className="size-5 text-accent-700" />
           <h3 className="font-bold text-ink-900">
             Contact messages ({messages.length})
           </h3>

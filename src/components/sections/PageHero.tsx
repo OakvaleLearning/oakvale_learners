@@ -24,7 +24,7 @@ export function PageHero({
   bgImage?: { src: string; alt: string };
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-mesh pt-32 pb-16 text-white sm:pt-40 sm:pb-20">
+    <section className="relative isolate overflow-hidden bg-primary-700 pt-32 pb-16 text-white sm:pt-40 sm:pb-20">
       {bgImage && (
         <>
           <Image
@@ -35,7 +35,7 @@ export function PageHero({
             sizes="100vw"
             className="absolute inset-0 -z-10 object-cover"
           />
-          <div className="absolute inset-0 -z-10 bg-ink-950/70" />
+          <div className="absolute inset-0 -z-10 bg-primary-900/75" />
         </>
       )}
       <div className="absolute inset-0 bg-grid opacity-40" />
@@ -61,7 +61,7 @@ export function PageHero({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: easeOutExpo, delay: 0.06 }}
-              className="mt-5 text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl md:text-[3.5rem]"
+              className="heading-em mt-5 text-4xl font-medium leading-[1.08] sm:text-5xl md:text-[3.75rem]"
             >
               {title}
             </motion.h1>
@@ -70,7 +70,7 @@ export function PageHero({
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease: easeOutExpo, delay: 0.16 }}
-                className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-200"
+                className="mt-5 max-w-2xl text-lg leading-relaxed text-white/75"
               >
                 {description}
               </motion.p>
@@ -92,7 +92,7 @@ export function PageHero({
               initial={{ opacity: 0, scale: 0.96, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.8, ease: easeOutExpo, delay: 0.2 }}
-              className="relative aspect-[4/5] w-full overflow-hidden rounded-4xl ring-1 ring-white/15 sm:aspect-[5/4] lg:aspect-[4/5]"
+              className="relative aspect-[4/5] w-full overflow-hidden rounded-4xl ring-8 ring-white/10 sm:aspect-[5/4] lg:aspect-[4/5]"
             >
               <Image
                 src={image.src}
