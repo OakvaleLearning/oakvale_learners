@@ -16,9 +16,10 @@ export const SITE = {
   balanceDueDate: "2026-09-29",
   // Free community / LMS platform learners get on full payment.
   communityUrl: "https://community.oakvaleltd.com",
-  // The Oakvale LMS app — handles enrolment, payment and self-paced learning.
-  // Until NEXT_PUBLIC_LMS_URL is set, enrol CTAs fall back to the contact page.
-  lmsUrl: process.env.NEXT_PUBLIC_LMS_URL || "/contact",
+  // The Oakvale learner app — handles sign-up, enrolment, payment and learning.
+  // All enrol CTAs link here. Its /programmes page requires login, and both
+  // /signup and /login accept ?next= to land the learner on it afterwards.
+  appUrl: (process.env.NEXT_PUBLIC_LMS_URL || "https://app.oakvaleltd.com").replace(/\/+$/, ""),
   // Early enrolment before the learning platform launches: pricing pages say
   // "secure your place now". Remove NEXT_PUBLIC_PRELAUNCH on launch day.
   prelaunch: process.env.NEXT_PUBLIC_PRELAUNCH === "true",
@@ -39,6 +40,7 @@ export const NAV_LINKS = [
     children: [
       { label: "Adult & Elderly Care", href: "/programs/adult-care" },
       { label: "Child Care & Early Years", href: "/programs/child-care" },
+      { label: "Health Leadership (CPD)", href: "/programs/health-leadership" },
     ],
   },
   { label: "Employers", href: "/employers" },
@@ -50,7 +52,7 @@ export type TrackSlug = "adult-care" | "child-care";
 
 /**
  * Legacy cohort checkout (Pay in Full / Instalments). No longer linked from the
- * marketing pages — new enrolments go to the LMS app (SITE.lmsUrl). Kept so
+ * marketing pages — new enrolments go to the learner app (SITE.appUrl). Kept so
  * existing learners can still clear balances from their dashboard until they
  * are migrated.
  */
@@ -109,10 +111,17 @@ export interface Program {
   heroImage?: { src: string; alt: string };
 }
 
-/** Where a tier's CTA sends the learner: the LMS app handles payment and learning. */
+/** Sign up on the learner app, then land on its programmes page. */
+export function appSignupHref(): string {
+  return `${SITE.appUrl}/signup?next=${encodeURIComponent("/programmes")}`;
+}
+
+/**
+ * Where a tier's CTA sends the learner: sign-up on the learner app, which
+ * handles payment and learning. track/tier ride along for the app to use.
+ */
 export function tierHref(program: Program, tier: TierId): string {
-  if (!SITE.lmsUrl.startsWith("http")) return SITE.lmsUrl;
-  const url = new URL(SITE.lmsUrl);
+  const url = new URL(appSignupHref());
   url.searchParams.set("track", program.slug);
   url.searchParams.set("tier", tier);
   return url.toString();
