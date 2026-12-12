@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Clock, Heart, Baby, Check } from "lucide-react";
+import { ArrowRight, Award, Clock, Heart, Baby, Check } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTABand } from "@/components/sections/CTABand";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/motion";
 import { ADULT_CARE, CHILD_CARE, type Program } from "@/content/site";
+import { programmes as leadershipProgrammes } from "./health-leadership/content";
 
 export const metadata: Metadata = {
   title: "Programs",
   description:
-    "Explore Oakvale Learning's self-paced, certified care tracks: Adult & Elderly Care and Childcare & Early Years.",
+    "Explore Oakvale Learning's programmes: certified caregiving tracks in Adult & Elderly Care and Childcare & Early Years, and UK CPD-accredited health leadership programmes.",
 };
 
 const cardMeta = {
@@ -84,6 +85,61 @@ function ProgramCard({ program, delay }: { program: Program; delay: number }) {
   );
 }
 
+function HealthLeadershipBand() {
+  return (
+    <section className="pb-20 sm:pb-24">
+      <Container>
+        <Reveal>
+          <div className="overflow-hidden rounded-4xl bg-primary-900 p-8 sm:p-12">
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-2xl">
+                <span className="inline-flex items-center gap-2 rounded-full bg-accent-500 px-3 py-1.5 text-xs font-semibold text-primary-900">
+                  <Award className="size-3.5" />
+                  UK CPD-accredited · 8 weeks
+                </span>
+                <h2 className="mt-5 text-3xl font-medium leading-tight text-white sm:text-4xl">
+                  Health leadership programmes
+                </h2>
+                <p className="mt-3 leading-relaxed text-white/75">
+                  For health sciences students and qualified health professionals: practical training in clinical
+                  enterprise, health systems leadership and digital health innovation.
+                </p>
+              </div>
+              <Link
+                href="/programs/health-leadership"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-accent-500 px-6 py-3.5 text-sm font-semibold text-primary-900 transition-all hover:gap-3 hover:bg-accent-400"
+              >
+                Explore Health Leadership
+                <ArrowRight className="size-4" />
+              </Link>
+            </div>
+
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
+              {leadershipProgrammes.map((p) => (
+                <Link
+                  key={p.id}
+                  href={`/programs/health-leadership#${p.id}`}
+                  className="group flex flex-col rounded-3xl bg-white p-6 transition-colors hover:bg-accent-100"
+                >
+                  <span className="font-heading text-3xl text-primary-300 transition-colors group-hover:text-primary-700">
+                    {p.number}
+                  </span>
+                  <h3 className="mt-3 text-xl font-medium leading-snug text-primary-900">{p.short}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-500">{p.tagline}</p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700">
+                    View modules
+                    <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
+
 export default function ProgramsPage() {
   return (
     <>
@@ -92,19 +148,27 @@ export default function ProgramsPage() {
           src: "/why-oakvale-bg1.png",
           alt: "About us"
         }}
-        kicker="Certified Caregiving Tracks"
+        kicker="Our Programmes"
         title="Pick your discipline."
-        description="We offer two specialised tracks. Pick the one that fits your goals, select the entry stage that fits your budget, and start immediately."
+        description="Certified caregiving tracks for new care professionals, and UK CPD-accredited leadership programmes for health sciences students and practitioners. Pick the one that fits your goals and start immediately."
       />
 
       <section className="py-20 sm:py-24">
         <Container>
-          <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+          <Reveal>
+            <h2 className="text-3xl font-medium text-primary-900 sm:text-4xl">Certified caregiving tracks</h2>
+            <p className="mt-2 max-w-2xl text-ink-500">
+              Self-paced training to become a verified, confident care professional.
+            </p>
+          </Reveal>
+          <div className="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
             <ProgramCard program={ADULT_CARE} delay={0} />
             <ProgramCard program={CHILD_CARE} delay={0.12} />
           </div>
         </Container>
       </section>
+
+      <HealthLeadershipBand />
 
       <CTABand />
     </>
