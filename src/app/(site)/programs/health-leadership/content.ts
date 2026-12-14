@@ -6,25 +6,32 @@
  * (CPD hours, fees, WhatsApp line). Update them here; the page picks them up.
  */
 
-import { SITE, appSignupHref } from "@/content/site";
+import { SITE } from "@/content/site";
 
-const appSignup = appSignupHref();
+/**
+ * Flip to true once the three programmes are published on the learner app
+ * (app.oakvaleltd.com). Until then the enrol buttons say "Register interest"
+ * and open the interest form on this page, and the log-in link is hidden.
+ */
+export const enrolmentOpen = false;
 
 export const LINKS = {
   programmes: "#programmes",
   /**
-   * Enrolment and payment happen on app.oakvaleltd.com. The app has no
-   * per-programme URL yet, so every programme lands on its /programmes page.
+   * When enrolment is open: sign-up on the learner app, landing on this
+   * programme's plans (programme ids match the LMS programme slugs).
+   * Before then: the interest form, with this programme preselected.
    */
-  enrol: (programmeId: string) => {
-    void programmeId; // kept so a per-programme deep link can be added later
-    return appSignup;
-  },
-  /** No public lesson exists yet; swap in its URL once one is published. */
-  sampleLesson: appSignup,
+  enrol: (programmeId: string) =>
+    enrolmentOpen
+      ? `${SITE.appUrl}/signup?next=${encodeURIComponent(`/programmes?program=${programmeId}`)}`
+      : `#register-${programmeId}`,
+  register: "#register",
+  /** No public lesson exists yet: the buttons stay hidden until this is set to its URL. */
+  sampleLesson: "",
   login: `${SITE.appUrl}/login?next=${encodeURIComponent("/programmes")}`,
-  /** Should route to the dedicated institutional enquiry form once it exists. */
-  partner: "/contact?topic=partnership",
+  /** Opens the contact form with the subject filled in. */
+  partner: `/contact?subject=${encodeURIComponent("Partnership enquiry: Health Leadership programmes")}`,
   institutional: "#partner",
   /** Leave empty to hide the WhatsApp row until the official line is set up. */
   whatsapp: "",

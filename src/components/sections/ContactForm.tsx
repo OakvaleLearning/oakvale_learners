@@ -6,7 +6,7 @@ import { Send, CheckCircle2, Loader2 } from "lucide-react";
 const inputClass =
   "w-full rounded-2xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-primary-400 focus:ring-2 focus:ring-primary-200";
 
-export function ContactForm() {
+export function ContactForm({ defaultSubject }: { defaultSubject?: string }) {
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">(
     "idle"
   );
@@ -86,6 +86,7 @@ export function ContactForm() {
         </label>
         <input
           name="subject"
+          defaultValue={defaultSubject}
           placeholder="How can we help?"
           className={inputClass}
         />

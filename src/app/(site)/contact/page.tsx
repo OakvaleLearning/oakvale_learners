@@ -19,7 +19,8 @@ const contactDetails = [
   { Icon: Clock, label: "Hours", value: "Mon – Fri, 9am – 6pm WAT" },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
+  const { subject } = await searchParams;
   return (
     <>
       <PageHero
@@ -89,7 +90,7 @@ export default function ContactPage() {
                   We typically respond within one business day.
                 </p>
                 <div className="mt-6">
-                  <ContactForm />
+                  <ContactForm defaultSubject={typeof subject === "string" ? subject.slice(0, 160) : undefined} />
                 </div>
               </div>
             </Reveal>

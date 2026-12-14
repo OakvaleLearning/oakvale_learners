@@ -22,9 +22,11 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Kicker, SectionHeading } from "@/components/ui/SectionHeading";
 import { CountUp } from "@/components/ui/CountUp";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
+import { InterestForm } from "./InterestForm";
 import {
   LINKS,
   differentiators,
+  enrolmentOpen,
   facultyEndorsement,
   faqs,
   journey,
@@ -59,6 +61,7 @@ export default function HealthLeadershipPage() {
       <ProofStrip />
       <WhyOakvaleSection />
       <ProgrammesSection />
+      {!enrolmentOpen && <RegisterInterestSection />}
       <PathwaysSection />
       <JourneySection />
       <PilotSection />
@@ -107,15 +110,17 @@ function HeroSection() {
               Explore the Programmes
               <ArrowRight className="size-4" />
             </ButtonLink>
-            <ButtonLink
-              href={LINKS.sampleLesson}
-              variant="outline"
-              size="lg"
-              className="border-white/30 text-white hover:border-white hover:bg-white hover:text-primary-900"
-            >
-              <PlayCircle className="size-4" />
-              Preview a Sample Lesson
-            </ButtonLink>
+            {LINKS.sampleLesson && (
+                <ButtonLink
+                href={LINKS.sampleLesson}
+                variant="outline"
+                size="lg"
+                className="border-white/30 text-white hover:border-white hover:bg-white hover:text-primary-900"
+              >
+                <PlayCircle className="size-4" />
+                Preview a Sample Lesson
+              </ButtonLink>
+            )}
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
             <Link
@@ -125,9 +130,11 @@ function HeroSection() {
               Partner with Oakvale
               <ArrowRight className="size-3.5" />
             </Link>
-            <a href={LINKS.login} className="text-white/70 underline-offset-4 hover:text-white hover:underline">
-              Already enrolled? Log in
-            </a>
+            {enrolmentOpen && (
+              <a href={LINKS.login} className="text-white/70 underline-offset-4 hover:text-white hover:underline">
+                Already enrolled? Log in
+              </a>
+            )}
           </div>
 
           <p className="mt-10 flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-white/55">
@@ -271,16 +278,18 @@ function ProgrammesSection() {
 
                   <div className="mt-auto flex flex-wrap gap-3 pt-8">
                     <ButtonLink href={LINKS.enrol(p.id)} variant="accent">
-                      Enrol in {p.short}
+                      {enrolmentOpen ? "Enrol in" : "Register interest in"} {p.short}
                       <ArrowRight className="size-4" />
                     </ButtonLink>
-                    <ButtonLink
-                      href={LINKS.sampleLesson}
-                      variant="outline"
-                      className="border-white/30 text-white hover:border-white hover:bg-white hover:text-primary-900"
-                    >
-                      Preview a Sample Lesson
-                    </ButtonLink>
+                    {LINKS.sampleLesson && (
+                        <ButtonLink
+                        href={LINKS.sampleLesson}
+                        variant="outline"
+                        className="border-white/30 text-white hover:border-white hover:bg-white hover:text-primary-900"
+                      >
+                        Preview a Sample Lesson
+                      </ButtonLink>
+                    )}
                   </div>
                 </div>
 
@@ -302,6 +311,37 @@ function ProgrammesSection() {
               </article>
             </Reveal>
           ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Register interest (until enrolment opens on the learner app)       */
+/* ------------------------------------------------------------------ */
+function RegisterInterestSection() {
+  return (
+    <section id="register" className="scroll-mt-20 bg-primary-700 py-20 sm:py-24">
+      {/* Targets for the per-programme "Register interest" buttons */}
+      {programmes.map((p) => (
+        <span key={p.id} id={`register-${p.id}`} className="block scroll-mt-20" aria-hidden />
+      ))}
+      <Container size="wide">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+          <Reveal>
+            <Kicker dark>Enrolment opens soon</Kicker>
+            <h2 className="mt-5 text-3xl font-medium leading-tight text-white sm:text-4xl">
+              Be first in line for the <span className="text-accent-500">next intake.</span>
+            </h2>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-white/75">
+              Enrolment for our Health Leadership programmes isn&apos;t open yet. Tell us which programme
+              interests you and we&apos;ll email you as soon as places, fees and start dates are confirmed.
+            </p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <InterestForm programmes={programmes.map((p) => ({ id: p.id, title: p.title }))} />
+          </Reveal>
         </div>
       </Container>
     </section>
@@ -604,15 +644,17 @@ function ClosingBanner() {
                 Explore the Programmes
                 <ArrowRight className="size-4" />
               </ButtonLink>
-              <ButtonLink
-                href={LINKS.sampleLesson}
-                variant="outline"
-                size="lg"
-                className="border-white/30 text-white hover:border-white hover:bg-white hover:text-primary-900"
-              >
-                <PlayCircle className="size-4" />
-                Preview a Sample Lesson
-              </ButtonLink>
+              {LINKS.sampleLesson && (
+                  <ButtonLink
+                  href={LINKS.sampleLesson}
+                  variant="outline"
+                  size="lg"
+                  className="border-white/30 text-white hover:border-white hover:bg-white hover:text-primary-900"
+                >
+                  <PlayCircle className="size-4" />
+                  Preview a Sample Lesson
+                </ButtonLink>
+              )}
             </div>
             <Link
               href={LINKS.partner}
