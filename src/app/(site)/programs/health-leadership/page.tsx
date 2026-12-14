@@ -86,8 +86,8 @@ function HeroSection() {
       {/* Solid deep-green wash for legibility (brand: no gradients) */}
       <div className="absolute inset-0 -z-10 bg-primary-900/75" />
 
-      <div className="mx-auto grid w-full max-w-7xl gap-14 px-5 pt-36 pb-20 sm:px-8 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:pt-40 lg:pb-28">
-        <Reveal>
+      <div className="mx-auto w-full max-w-7xl px-5 pt-36 pb-20 sm:px-8 lg:pt-40 lg:pb-28">
+        <Reveal className="max-w-3xl">
           <Kicker dark>UK CPD-Accredited Health Leadership Programmes</Kicker>
           <h1 className="mt-6 text-[2.5rem] font-medium leading-[1.08] text-white sm:text-[3.4rem] lg:text-[4rem]">
             Build the capacity to <span className="text-accent-500">lead, strengthen and innovate</span> in
@@ -134,34 +134,6 @@ function HeroSection() {
             <Award className="size-4 text-accent-500" />
             Certified by the CPD Certification Service (UK)
           </p>
-        </Reveal>
-
-        {/* Programme quick-picker */}
-        <Reveal delay={0.15}>
-          <div className="rounded-4xl bg-white/[0.06] p-3 ring-1 ring-white/10">
-            <p className="px-4 pt-3 pb-4 text-xs uppercase tracking-[0.16em] text-white/55">
-              Three 8-week programmes
-            </p>
-            <ul className="flex flex-col gap-2">
-              {programmes.map((p) => (
-                <li key={p.id}>
-                  <Link
-                    href={`#${p.id}`}
-                    className="group flex items-center gap-4 rounded-3xl bg-white px-5 py-5 transition-colors hover:bg-accent-100"
-                  >
-                    <span className="font-heading text-3xl text-primary-300 transition-colors group-hover:text-primary-700">
-                      {p.number}
-                    </span>
-                    <span className="flex-1">
-                      <span className="block text-lg font-medium leading-tight text-primary-900">{p.short}</span>
-                      <span className="mt-1 block text-sm text-ink-500">{p.tagline.split(".")[0]}.</span>
-                    </span>
-                    <ArrowRight className="size-5 text-primary-700 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
         </Reveal>
       </div>
     </section>
